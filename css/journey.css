@@ -1,0 +1,156 @@
+.academic-section, .athletics-section { --journey-gold: #e1bd7f; }
+.academic-section .section-heading { margin-bottom: 1.15rem; }
+.academic-summary { padding-block: .45rem .2rem; }
+.academic-university { font: 660 var(--subheading)/1.25 var(--display-font); letter-spacing: -.02em; }
+.academic-degree { margin-top: .45rem; color: var(--muted); font-size: .9375rem; }
+.academic-period { margin-top: .8rem; color: var(--action-hover); }
+.academic-timeline {
+  position: relative;
+  list-style: none;
+  display: grid;
+  gap: 1.15rem;
+  margin: 1.45rem 0 0;
+  padding: 0;
+}
+.academic-timeline::before, .academic-milestone::before { content: ""; position: absolute; }
+.academic-timeline::before { inset: .42rem auto 1.5rem .34rem; width: 1px; background: #697eb9; transform-origin: top; }
+.academic-milestone { position: relative; display: grid; gap: .25rem; padding-left: 1.35rem; min-width: 0; }
+.academic-milestone::before { width: .7rem; height: .7rem; top: .35rem; left: 0; border: 1px solid var(--action); border-radius: 50%; background: var(--background); }
+.academic-milestone:nth-child(2)::before { background: var(--action);  }
+.academic-milestone-value { color: var(--text); font: 680 var(--subheading)/1.17 var(--display-font); letter-spacing: -.025em; }
+.academic-milestone-label { color: var(--muted); font-size: .8rem; }
+
+.athletics-layout { display: grid; align-items: start; gap: 1.75rem; }
+.tactics-board, .athletics-record { min-width: 0; }
+.pitch-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid #354365;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1px), #83a2ff0b calc(12.5% - 1px) 12.5%),
+    #101824;
+}
+.football-pitch { width: 100%; height: auto; display: block; }
+.pitch-markings { stroke: #718abd; fill: none; stroke-width: 1.45; }
+.pitch-markings .pitch-stripe { stroke: #7d9bd326; stroke-width: 1; }
+.pitch-reference { fill: #7694d2; opacity: .42; }
+.pitch-route path { fill: none; stroke-linecap: round; }
+.pitch-route-base { stroke: #7190c4; opacity: .33; stroke-width: 1.8; stroke-dasharray: .026 .037; }
+.pitch-route-pulse { stroke: var(--action-hover); opacity: 0; stroke-width: 3; stroke-dasharray: .14 .86; }
+.tactics-board[data-position="cb"] [data-pitch-role="cb"] .pitch-route-base,
+.tactics-board[data-position="rb"] [data-pitch-role="rb"] .pitch-route-base { stroke: var(--action); opacity: .85; }
+.pitch-token-ring { fill: #5a75b324; stroke: #7287be; stroke-width: 1; }
+.pitch-token-core { fill: #18233a; stroke: #8196cc; stroke-width: 1.3; }
+.pitch-token text { fill: var(--text); font: 700 20px var(--mono-font); text-anchor: middle; }
+.tactics-board[data-position="cb"] [data-pitch-role="cb"] .pitch-token-core,
+.tactics-board[data-position="rb"] [data-pitch-role="rb"] .pitch-token-core { fill: var(--action-hover); stroke: #d6e1ff; }
+.tactics-board[data-position="cb"] [data-pitch-role="cb"] text,
+.tactics-board[data-position="rb"] [data-pitch-role="rb"] text { fill: #10182b; }
+
+.pitch-caption { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .4rem .7rem; align-items: center; padding-block: .7rem; border-bottom: 1px solid var(--line); }
+.pitch-controls { display: inline-flex; gap: .35rem; }
+.pitch-button, .leadership-tab {
+  min-height: 44px;
+  border: 1px solid #425173;
+  border-radius: 2px;
+  background: #121a2a;
+  color: var(--text);
+  cursor: pointer;
+}
+.pitch-button { min-width: 44px; padding-inline: .4rem; font: 700 .8rem var(--mono-font); }
+.pitch-button:hover, .leadership-tab:hover { border-color: var(--action-hover); }
+.pitch-button[aria-pressed="true"] { color: #10182b; background: var(--action-hover); }
+.pitch-description { color: var(--muted); font-size: .82rem; }
+.pitch-description strong { color: var(--text); }
+.pitch-note { grid-column: 1 / -1; color: var(--action); font-size: .75rem; margin-top: .15rem; }
+
+.athletics-counters { display: grid; grid-template-columns: 1fr 1.12fr; gap: .6rem 1rem; margin-bottom: 1.1rem; }
+.athletics-count { display: grid; grid-template-rows: auto auto; align-content: start; padding-bottom: .55rem; border-bottom: 1px solid #3e3b39; }
+.athletics-count-label { grid-row: 2; color: var(--muted); font-size: .8rem; line-height: 1.35; }
+.athletics-count-value {
+  grid-row: 1;
+  color: var(--journey-gold);
+  font: 600 clamp(1.65rem, 3.2vw, 2.25rem)/1 var(--display-font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.035em;
+  position: relative;
+  height: 1em;
+  overflow: hidden;
+  margin-bottom: .32rem;
+}
+.athletics-count-track { display: block; padding-inline: .045em; transform: translateY(var(--counter-travel)); }
+.athletics-count-track > span { display: block; height: 1em; }
+.journey-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.leadership-tabs { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .38rem; }
+.leadership-tab { position: relative; padding: .4rem .5rem .4rem .82rem; text-align: left; font: 600 .76rem/1.25 var(--body-font); overflow-wrap: anywhere; }
+.leadership-tab::before { content: ""; position: absolute; top: 50%; left: .3rem; width: .22rem; height: .22rem; border: 1px solid var(--accent); border-radius: 50%; transform: translateY(-50%); }
+.leadership-tab[aria-selected="true"] { background: #233453; border-color: #819bf0; color: var(--action-hover); }
+.leadership-tab[aria-selected="true"]::before { background: var(--action-hover); }
+.leadership-stage { display: grid; margin-top: .7rem; border-top: 1px solid var(--line); }
+.leadership-panel { grid-area: 1 / 1; position: relative; isolation: isolate; min-width: 0; padding: .95rem .1rem .6rem; opacity: 0; visibility: hidden; }
+.leadership-panel.is-active { opacity: 1; visibility: visible; }
+.leadership-panel-title { font: 660 var(--subheading)/1.25 var(--display-font); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.leadership-panel-title span { display: block; }
+.leadership-role { margin-top: .48rem; color: var(--text); font-weight: 650; font-size: .96rem; }
+.leadership-detail { color: var(--muted); margin-top: .27rem; font-size: .88rem; max-width: 43ch; }
+.leadership-terms { display: flex; flex-wrap: wrap; list-style: none; gap: .3rem .6rem; margin-top: .45rem; }
+.leadership-terms li { padding: .18rem .44rem; border: 1px solid #435173; color: var(--action-hover); font: 600 .75rem/1.4 var(--mono-font); }
+.championship-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(3.4rem, .34fr); gap: .45rem; }
+.championship-status { color: var(--journey-gold); margin-bottom: .37rem; font-size: .68rem; }
+.championship-trophy { color: var(--journey-gold); width: 100%; max-width: 7.5rem; justify-self: end; align-self: start; margin-top: .35rem; }
+.trophy-body { fill: #e1bd7f15; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.trophy-detail { fill: currentColor; }
+.trophy-rays { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; opacity: .66; }
+.athletics-fallback { padding-left: 1rem; color: var(--muted); }
+
+@media (min-width: 38rem) {
+  .academic-timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .academic-timeline::before { inset: .35rem .4rem auto .34rem; height: 1px; width: auto; transform-origin: left; }
+  .academic-milestone { padding: 1.25rem 0 0; }
+  .academic-milestone::before { top: 0; }
+  .pitch-note { grid-column: auto; margin: 0; text-align: right; }
+  .pitch-caption { grid-template-columns: auto minmax(0, 1fr) auto; }
+}
+@media (min-width: 54rem) {
+  .academic-section { display: grid; grid-template-columns: minmax(0, .73fr) minmax(0, 1.27fr); gap: 2rem; }
+  .academic-section .section-heading { margin: 0; }
+  .athletics-layout { grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); gap: clamp(1.2rem, 3vw, 3.25rem); }
+}
+@media (min-width: 74rem) {
+  .leadership-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .leadership-tab { padding-inline: .4rem; text-align: center; }
+  .leadership-tab::before { top: auto; bottom: .22rem; left: 50%; transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .academic-timeline.has-entered::before { animation: academic-line-y .7s cubic-bezier(.25, .65, .27, 1) both; }
+  .academic-timeline.has-entered .academic-milestone { animation: academic-entry .43s ease-out both; }
+  .academic-timeline.has-entered .academic-milestone:nth-child(2) { animation-delay: .11s; }
+  .academic-timeline.has-entered .academic-milestone:nth-child(3) { animation-delay: .22s; }
+  .athletics-counters.has-entered .athletics-count-track { animation: athletics-roll .95s cubic-bezier(.19, .64, .3, 1) both; }
+  .athletics-counters.has-entered .athletics-count:nth-child(2) .athletics-count-track { animation-delay: .12s; }
+  .academic-timeline.has-entered:not(.in-view)::before, .academic-timeline.has-entered:not(.in-view) .academic-milestone,
+  .athletics-counters.has-entered:not(.in-view) .athletics-count-track { animation-play-state: paused; }
+  .tactics-board.in-view[data-position="cb"] [data-pitch-role="cb"] .pitch-route-pulse,
+  .tactics-board.in-view[data-position="rb"] [data-pitch-role="rb"] .pitch-route-pulse { opacity: 1; animation: pitch-run 2.35s linear infinite; }
+  .football-pitch { transform: translate3d(var(--pitch-x, 0px), var(--pitch-y, 0px), 0); transition: transform .28s ease-out; }
+  .pitch-token-core, .pitch-button, .leadership-tab { transition: background-color .2s ease, border-color .2s ease, fill .2s ease; }
+  .leadership-panel { transition: opacity .18s ease; }
+  .championship-panel.is-active .leadership-panel-title > span { animation: championship-title .55s cubic-bezier(.22, .65, .31, 1) both; }
+  .championship-panel.is-active .championship-trophy { animation: trophy-in .54s ease-out both; }
+}
+@media (min-width: 38rem) and (prefers-reduced-motion: no-preference) {
+  .academic-timeline.has-entered::before { animation-name: academic-line-x; }
+}
+
+@keyframes academic-line-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes academic-line-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes academic-entry { from { opacity: .18; transform: translateY(.4rem); } }
+@keyframes athletics-roll { from { transform: translateY(0); } to { transform: translateY(var(--counter-travel)); } }
+@keyframes pitch-run { from { stroke-dashoffset: .14; } to { stroke-dashoffset: -.86; } }
+@keyframes championship-title { from { clip-path: inset(0 0 100%); opacity: .25; transform: translateY(.33em); } to { clip-path: inset(0); opacity: 1; transform: translateY(0); } }
+@keyframes trophy-in { from { opacity: 0; transform: translateY(.45rem); } }
+

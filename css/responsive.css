@@ -1,0 +1,57 @@
+@media (max-width: 43.999rem) {
+  .nav-enhanced .site-nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    z-index: 1;
+    gap: 0;
+    max-height: calc(100dvh - var(--header-size) - var(--floating-clearance));
+    overflow: auto;
+    padding: .65rem var(--gutter) 1.2rem;
+    border-block: 1px solid #384463;
+    background: #10131e;
+    box-shadow: 0 1rem 2rem #01020850;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-.5rem);
+  }
+
+  .nav-enhanced .site-nav.is-open { visibility: visible; opacity: 1; transform: translateY(0); }
+  .site-nav a { min-height: 46px; }
+  .hero-canvas { display: none; }
+}
+
+@media (min-width: 44rem) {
+  :root { --header-size: 4rem; --section-title: clamp(1.875rem, 3.1vw, 2.375rem); }
+  .header-inner { grid-template-columns: 1fr auto; }
+  .menu-toggle { display: none; }
+  .site-nav { grid-column: auto; justify-content: end; gap: clamp(.8rem, 2.55vw, 2.65rem); }
+  .site-nav a:last-child { margin-left: .35rem; }
+  .hero-layout { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: center; gap: clamp(1.4rem, 4vw, 4rem); padding-block: clamp(2.35rem, 5vw, 4.85rem) 1.65rem; }
+  .hero h1 { font-size: clamp(2.75rem, 6.25vw, 5rem); margin-block: .68rem .85rem; }
+  .hero-actions { margin-top: 1.45rem; }
+  .portrait { justify-self: end; max-width: 25rem; }
+  .portrait-location { margin-top: .8rem; }
+  .hero-meta { padding-block: .15rem .55rem; }
+  .hero-socials { gap: 1.25rem; font-size: .85rem; }
+  .about, .contact { display: grid; grid-template-columns: 1fr 1.12fr; align-items: start; gap: 2rem; }
+  .about .section-heading, .contact .section-heading { margin-bottom: 0; }
+  .about-copy, .contact-copy { padding-top: .45rem; }
+}
+
+@media (min-width: 64rem) {
+  :root { --float-right: max(1.75rem, env(safe-area-inset-right)); --float-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+  .hero-layout { grid-template-columns: minmax(0, 1.34fr) minmax(0, .82fr); }
+  .hero-actions { gap: .65rem; margin-top: 1.45rem; }
+  .hero-actions .button { padding-inline: 1.15rem; }
+}
+
+@media (max-width: 24rem) {
+  .hero-meta { gap: .1rem .55rem; }
+  .scroll-link { letter-spacing: 0; }
+  .hero-socials { gap: .52rem; }
+}
+
+@media (max-height: 34rem) and (orientation: landscape) {
+  .whatsapp { --float-bottom: max(.55rem, env(safe-area-inset-bottom)); }
+}

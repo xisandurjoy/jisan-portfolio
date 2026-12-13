@@ -1,0 +1,9 @@
+﻿.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.scratch/
+
+# Original portrait files kept locally; the published PNG lives in assets/images.
+/profile.png
+/assets/images/profile.jpeg

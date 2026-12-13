@@ -1,0 +1,21 @@
+.contact-context { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .9rem; margin-top: 1.2rem; color: var(--muted); font-size: .89rem; }
+.contact-context .availability { font-size: .69rem; }
+.contact-context .availability > span:first-child { width: .4rem; height: .4rem; }
+.contact-address { padding-block: .65rem .7rem; border-top: 1px solid #405075; }
+.contact-email-row { display: flex; align-items: center; gap: .3rem .85rem; flex-wrap: wrap; }
+.contact-email-row .email-link { color: var(--text); }
+.contact-email-row .email-link:hover { color: var(--action-hover); }
+.copy-email { color: var(--text); cursor: pointer; min-height: 44px; }
+.copy-email:disabled { visibility: hidden; }
+.contact-copy .copy-feedback { min-height: 1.36rem; margin: .18rem 0 0; color: var(--action-hover); font-size: .78rem; }
+.contact-actions, .resume-actions, .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .65rem; list-style: none; }
+.contact-actions .button, .resume-actions .button { min-height: 44px; }
+.professional-contact .resume-panel { margin-top: 1.35rem; }
+.resume-actions { margin-top: .55rem; }
+.professional-footer .footer-inner { justify-content: space-between; }
+.footer-links { gap: .1rem 1.15rem; }
+.footer-links .text-link { font-size: .82rem; }
+@media (max-width: 43.999rem) {
+  .professional-footer .footer-inner { align-items: flex-start; flex-direction: column; gap: .25rem; }
+  .professional-footer .footer-links { max-width: calc(100% - 8.25rem); }
+}

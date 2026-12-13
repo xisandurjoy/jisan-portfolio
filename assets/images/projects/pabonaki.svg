@@ -1,0 +1,14 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600">
+  <defs>
+    <pattern id="grid" width="45" height="45" patternUnits="userSpaceOnUse"><path d="M45 0H0v45" fill="none" stroke="#b4b8ff" stroke-opacity=".13"/></pattern>
+    <radialGradient id="light"><stop stop-color="#353373"/><stop offset="1" stop-color="#151627"/></radialGradient>
+  </defs>
+  <path fill="url(#light)" d="M0 0h960v600H0z"/><path fill="url(#grid)" d="M0 0h960v600H0z"/>
+  <g fill="none" stroke="#b4b8ff" stroke-width="2.5" stroke-linejoin="round">
+    <path d="m322 186 176-84 173 87v203l-173 96-176-94zm0 0 176 94 173-91M498 280v208m-89-347 175 94v83l-49 25v-84m-186 64 72 38m-72-17 41 22" fill="#26264d"/>
+    <path d="M322 186l176 94 173-91" stroke-opacity=".72"/>
+    <path d="M115 372 263 287m-148 85 144 68m459-59 132-78m-132 78 132 67" stroke-dasharray="6 12" opacity=".55"/>
+    <path d="M105 174h118m-118 11h75m549 37h116m-72 11h72" opacity=".45"/>
+    <circle cx="115" cy="372" r="9" fill="#b4b8ff"/><circle cx="850" cy="303" r="9" fill="#b4b8ff"/><circle cx="850" cy="448" r="9" fill="#b4b8ff"/>
+  </g>
+</svg>

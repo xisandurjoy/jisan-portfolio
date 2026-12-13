@@ -1,0 +1,76 @@
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  a, button, .project-name, .site-header { transition: color .2s ease, background-color .2s ease, border-color .2s ease; }
+  .menu-toggle span, .pointer-halo::before, .button-content { transition: transform .22s ease, translate .22s ease, background-color .22s ease; }
+
+  .nav-enhanced .site-nav { transition: opacity .24s ease, transform .28s ease, visibility .28s; }
+  .preloader { transition: clip-path .37s cubic-bezier(.73, 0, .2, 1); clip-path: inset(0); }
+  .preloader.is-leaving { clip-path: inset(0 0 100%); }
+  .intro-wordmark > * { animation: intro-letter .45s cubic-bezier(.17, .7, .24, 1) both; }
+  .intro-wordmark > :nth-child(2) { animation-delay: 35ms; }
+  .intro-wordmark > :nth-child(3) { animation-delay: 70ms; }
+  .intro-wordmark > :nth-child(4) { animation-delay: 105ms; }
+  .intro-wordmark > :nth-child(5) { animation-delay: 140ms; }
+  .intro-wordmark > :nth-child(6) { animation-delay: 175ms; }
+  .intro-progress::after { animation: intro-progress .76s ease-out both; }
+  .preloader.is-leaving .intro-progress::after { animation: intro-finish .16s ease-out both; }
+
+  .intro-active .name-line > span { transform: translateY(115%); }
+  .intro-active .portrait-frame { clip-path: inset(0 0 100%); }
+  .hero-ready .name-line > span { animation: name-in .78s cubic-bezier(.18, .66, .26, 1) both; }
+  .hero-ready .name-surname > span { animation-delay: .13s; }
+  .hero-ready .portrait-frame { animation: portrait-in .94s cubic-bezier(.22, .65, .26, 1) both; }
+  .hero-ready .scroll-icon .icon { animation: scroll-cue 1.9s ease-in-out .85s 3; }
+
+  .reveal-pending { opacity: 0; transform: translateY(1.3rem); }
+  [data-reveal="text"].reveal-pending > :not(a) { clip-path: inset(0 0 100%); }
+  .reveal-in { animation: reveal-in .58s cubic-bezier(.22, .65, .26, 1) var(--reveal-delay, 0ms) both; }
+  [data-reveal="text"].reveal-in:not(:focus-within) > :not(a) { animation: reveal-text .63s cubic-bezier(.22, .65, .26, 1) both; }
+  .reveal-in:focus-within { animation: none; }
+  .whatsapp-icon::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--green); border-radius: inherit; pointer-events: none; animation: contact-pulse 2.5s ease-out 2; }
+}
+
+@keyframes intro-letter {
+  from { transform: translateY(116%); opacity: .15; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes intro-progress {
+  to { transform: scaleX(.88); }
+}
+
+@keyframes intro-finish {
+  from { transform: scaleX(.82); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes name-in {
+  from { transform: translateY(114%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes portrait-in {
+  from { clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(1.3rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reveal-text {
+  from { clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes scroll-cue {
+  0%, 100% { transform: translateY(-.12rem); }
+  55% { transform: translateY(.22rem); }
+}
+
+@keyframes contact-pulse {
+  0%, 100% { opacity: 0; transform: scale(1); }
+  29% { opacity: .65; }
+  68% { opacity: 0; transform: scale(1.24); }
+}

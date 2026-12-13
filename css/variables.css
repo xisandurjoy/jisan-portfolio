@@ -1,0 +1,31 @@
+@font-face {
+  font-family: Inter;
+  src: url("../assets/fonts/InterVariable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #0a0b10;
+  --surface: #12141a;
+  --text: #f3f2ee;
+  --muted: #a9abba;
+  --accent: #7895ff;
+  --action: #94a9ff;
+  --action-hover: #b4c3ff;
+  --line: #282b35;
+  --green: #42da86;
+  --body-font: Inter, "Segoe UI", system-ui, sans-serif;
+  --display-font: var(--body-font);
+  --section-title: clamp(1.5rem, 5.8vw, 1.75rem);
+  --subheading: clamp(1.125rem, 1.65vw, 1.25rem);
+  --mono-font: "Consolas", "Liberation Mono", monospace;
+  --shell: 1200px;
+  --header-size: 4.25rem;
+  --gutter: clamp(1.125rem, 4vw, 3.5rem);
+  --float-bottom: max(1rem, env(safe-area-inset-bottom));
+  --float-right: max(1rem, env(safe-area-inset-right));
+  --floating-clearance: calc(var(--float-bottom) + 4rem);
+}
