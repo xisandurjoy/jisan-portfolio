@@ -23,6 +23,25 @@ function copy(title, body) {
 
 function showCase(project) {
   const study = project.study;
+  const socialUrl = document.querySelector('[property="og:url"]');
+  const canonicalUrl = new URL(socialUrl.content);
+  canonicalUrl.searchParams.set("project", project.id);
+  socialUrl.content = canonicalUrl.href;
+  const canonical = document.createElement("link");
+  canonical.rel = "canonical";
+  canonical.href = canonicalUrl.href;
+  document.head.append(canonical);
+
+  const screenshot = project.media?.[0];
+  if (screenshot) {
+    const imageUrl = new URL(screenshot.src, canonicalUrl).href;
+    for (const selector of ['[property="og:image"]', '[name="twitter:image"]']) {
+      document.querySelector(selector).content = imageUrl;
+    }
+    for (const selector of ['[property="og:image:alt"]', '[name="twitter:image:alt"]']) {
+      document.querySelector(selector).content = screenshot.alt;
+    }
+  }
   document.title = project.name + " · Case study | Md Jisan Ahmed";
   for (const selector of ['[property="og:title"]', '[name="twitter:title"]']) {
     document.querySelector("meta" + selector).content = document.title;
@@ -88,6 +107,10 @@ function showCase(project) {
 if (current) {
   showCase(current);
 } else {
+  const robots = document.createElement("meta");
+  robots.name = "robots";
+  robots.content = "noindex";
+  document.head.append(robots);
   const header = element("header", "case-header");
   const link = element("a", "text-link", "Browse the project collection");
   link.href = "index.html#all-projects";

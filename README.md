@@ -37,6 +37,8 @@ Update profile content in `js/data.js`, project records in `js/project-data.js`,
 
 ## Deployment
 
-The [public repository](https://github.com/xisandurjoy/jisan-portfolio) publishes directly from main, at the repository root. GitHub Pages serves the HTML, CSS, JavaScript, and assets as static files. The root .nojekyll file disables Jekyll processing.
+The [live portfolio](https://xisandurjoy.github.io/jisan-portfolio/) is served by GitHub Pages. The [public repository](https://github.com/xisandurjoy/jisan-portfolio) publishes directly from main, at the repository root. GitHub Pages serves the HTML, CSS, JavaScript, and assets as static files. The root .nojekyll file disables Jekyll processing.
+
+The [sitemap](https://xisandurjoy.github.io/jisan-portfolio/sitemap.xml) lists the homepage and five case studies. The project publishes its robots.txt under the repository URL. Crawl rules for the GitHub Pages hostname are read from the host root.
 
 See [Development status](docs/DEVELOPMENT_STATUS.md) for release checks and external demo availability.

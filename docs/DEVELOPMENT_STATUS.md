@@ -1,6 +1,13 @@
 # Development status
 
-Phase 8 is complete locally. The portfolio is ready for static hosting.
+## Phase 9 release
+
+- Published the [portfolio repository](https://github.com/xisandurjoy/jisan-portfolio) to [GitHub Pages](https://xisandurjoy.github.io/jisan-portfolio/) from main at the root. Verified a successful Pages build and HTTP 200 from the public homepage, portrait, code, styles, and résumé. The earlier portfolio repositories were outside this release.
+- Added canonical URLs, Open Graph metadata, Person structured data, a six-URL sitemap, and a project-level robots.txt. Host-wide crawl rules live at the GitHub Pages hostname root.
+- Tested the portfolio under the repository subpath in Edge at 360, 390, 768, and 1,440px. Checked the portrait, loaded Inter font, project grid, navigation, screenshots, filter and case study interactions, Playground controls, palette, leadership controls, and fixed WhatsApp button. Checked all five case-study routes and the missing-project fallback. The browser reported no first-party asset or console errors locally. The served PDF matched the repository PDF byte for byte.
+- The staged scan found no common credential signatures. The published tree excludes the duplicate source portrait, old JPEG, test artifacts, and workspace files.
+- FootballVerse and DineFlex returned HTTP 200 from Render. One Mart and EcomShop returned gateway or service errors, and PaboNaki timed out. The source links remain available. GitHub and WhatsApp responded successfully. LinkedIn returned HTTP 999 to the automated client.
+
 
 ## Design refinement
 

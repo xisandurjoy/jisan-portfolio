@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xisandurjoy.github.io/jisan-portfolio/sitemap.xml
